@@ -1,0 +1,101 @@
+{
+  "name": "bookmarks",
+  "displayName": "Bookmarks",
+  "description": "Bookmark files with full directory structure",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:bookmarks",
+    "onCommand:bookmarks.add",
+    "onCommand:bookmarks.remove",
+    "onCommand:bookmarks.removeAll"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "bookmarks",
+          "name": "Bookmarks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bookmarks.add",
+        "title": "Add to Bookmarks"
+      },
+      {
+        "command": "bookmarks.remove",
+        "title": "Remove from Bookmarks"
+      },
+      {
+        "command": "bookmarks.removeAll",
+        "title": "Remove All Bookmarks"
+      },
+      {
+        "command": "bookmarks.openFile",
+        "title": "Open Bookmarked File"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "bookmarks.add",
+          "when": "resourceScheme == 'file'",
+          "group": "navigation"
+        },
+        {
+          "command": "bookmarks.remove",
+          "when": "resourceScheme == 'file'",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "bookmarks.add",
+          "when": "resourceScheme == 'file' || resourceScheme == 'folder'",
+          "group": "navigation"
+        },
+        {
+          "command": "bookmarks.remove",
+          "when": "resourceScheme == 'file'",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "bookmarks.remove",
+          "when": "view == bookmarks && viewItem == file",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.91.0",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.7.1",
+    "@typescript-eslint/parser": "^7.7.1",
+    "glob": "^10.3.12",
+    "mocha": "^10.4.0",
+    "typescript": "^5.4.5",
+    "@vscode/test-electron": "^2.3.9"
+  }
+}
